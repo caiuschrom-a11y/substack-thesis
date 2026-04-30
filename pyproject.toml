@@ -1,0 +1,17 @@
+[project]
+name = "substack-thesis"
+version = "0.1.0"
+description = "Investment-thesis newsletter engine. Reads earnings transcripts, generates structured bull/bear briefs, publishes to Substack/Beehiiv."
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0", "openai>=1.55.0", "click>=8.1.0",
+    "pydantic>=2.9.0", "tenacity>=9.0.0", "feedparser>=6.0.11",
+]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+thesis = "src.cli:cli"
